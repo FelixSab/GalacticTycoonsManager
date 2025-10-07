@@ -1,104 +1,161 @@
-# Implementation Plan: [FEATURE]
+# Project Plan: [Feature/Epic Name]
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**Created:** [YYYY-MM-DD]  
+**Owner:** [Name/Team]  
+**Status:** [Draft | In Progress | Completed | Archived]  
+**Target Release:** [Version or Date]
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+## Constitution Alignment Check
 
-## Summary
+Before proceeding, verify this plan aligns with project principles:
 
-[Extract from feature spec: primary requirement + technical approach from research]
+- [ ] **P1 (Speed to Market):** Can this be delivered incrementally? Is MVP scope defined?
+- [ ] **P2 (Data Accuracy):** Are data sources identified and validation strategies defined?
+- [ ] **P3 (Real-Time Responsiveness):** Performance requirements specified and feasible?
+- [ ] **P4 (User-Centric Design):** Clear user decision problem being solved?
+- [ ] **P5 (Extensibility):** Architecture supports future expansion without rewrites?
 
-## Technical Context
+*If any checkbox cannot be checked, document the exception and mitigation plan below.*
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+## Problem Statement
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**User Pain Point:**  
+[Describe the specific decision problem or inefficiency users face in Galactic Tycoons]
 
-## Constitution Check
+**Current State:**  
+[How do users solve this problem today? What are the limitations?]
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+**Desired Outcome:**  
+[What will users be able to do after this feature is delivered?]
 
-[Gates determined based on constitution file]
+## Success Metrics
 
-## Project Structure
+**Primary KPI:**  
+[e.g., "90% of users can identify their most profitable production chain within 30 seconds"]
 
-### Documentation (this feature)
+**Secondary Metrics:**
+- [Metric 1 with target value]
+- [Metric 2 with target value]
+- [Usage/adoption metric]
 
-```
-specs/[###-feature]/
-├── plan.md              # This file (/speckit.plan command output)
-├── research.md          # Phase 0 output (/speckit.plan command)
-├── data-model.md        # Phase 1 output (/speckit.plan command)
-├── quickstart.md        # Phase 1 output (/speckit.plan command)
-├── contracts/           # Phase 1 output (/speckit.plan command)
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
-```
+**Data Accuracy Validation:**  
+[How will we verify calculations are correct? Reference test cases or validation methodology]
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
+## Scope
 
-```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+### In Scope - MVP
+- [Core feature component 1]
+- [Core feature component 2]
+- [Essential data points required]
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+### In Scope - Post-MVP
+- [Enhancement 1]
+- [Enhancement 2]
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+### Explicitly Out of Scope
+- [What we are NOT building and why]
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+## User Stories
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
+1. **As a** [user type], **I want to** [capability], **so that** [benefit/decision enabled]
+   - **Acceptance Criteria:**
+     - [ ] [Specific, testable condition]
+     - [ ] [Performance requirement if applicable]
+     - [ ] [Data accuracy requirement]
 
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
-```
+2. [Additional stories...]
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+## Technical Approach
 
-## Complexity Tracking
+### Architecture Overview
+[High-level description of solution approach, major components, data flow]
 
-*Fill ONLY if Constitution Check has violations that must be justified*
+**Extensibility Considerations:**  
+[How does this design support future features? What extension points exist?]
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+### Data Sources
+- **Source 1:** [API endpoint, user input, derived calculation] - Update Frequency: [real-time/polling/manual]
+- **Source 2:** [...]
+
+### Performance Strategy
+- [Caching approach]
+- [Query optimization]
+- [UI responsiveness technique]
+- **Target Metrics:** [Page load <2s, interaction response <100ms, etc.]
+
+### Technology Stack
+- **Frontend:** [Framework/libraries]
+- **Backend:** [Services/APIs]
+- **Data Storage:** [Database, caching layer]
+- **Infrastructure:** [Hosting, CI/CD]
+
+## Dependencies
+
+**Internal:**
+- [Other features or systems this depends on]
+
+**External:**
+- [Third-party APIs, Galactic Tycoons game data access]
+
+**Risks:**
+- [What could block or delay this plan?]
+
+## Milestones & Timeline
+
+| Milestone | Target Date | Deliverables | Owner |
+|-----------|-------------|--------------|-------|
+| Design Complete | [Date] | [Specs, mockups] | [Name] |
+| MVP Implementation | [Date] | [Core features] | [Name] |
+| Testing & Validation | [Date] | [Test results, accuracy verification] | [Name] |
+| Deployment | [Date] | [Live feature] | [Name] |
+| Post-Launch Review | [Date] | [Metrics analysis, iteration plan] | [Name] |
+
+## Resource Requirements
+
+**Development:** [Hours or sprints needed]  
+**Design:** [If applicable]  
+**Testing:** [Manual testing, data validation effort]  
+**Documentation:** [User guides, API docs]
+
+## Testing Strategy
+
+### Data Accuracy Testing
+- [ ] Unit tests for all calculation logic with reference data
+- [ ] Integration tests with mock game data
+- [ ] User acceptance testing with real player scenarios
+
+### Performance Testing
+- [ ] Load testing for target user concurrency
+- [ ] UI responsiveness verification (100ms goal)
+- [ ] Real-time update latency measurement
+
+### User Testing
+- [ ] Usability testing with [N] target users
+- [ ] A/B test plan if applicable
+- [ ] Feedback collection mechanism
+
+## Rollout Plan
+
+**Deployment Strategy:** [Progressive rollout, feature flag, full release]
+
+**Rollback Plan:** [How to revert if critical issues found]
+
+**Monitoring:** [What metrics/logs track post-launch health?]
+
+**User Communication:** [How will users learn about this feature?]
+
+## Open Questions
+
+1. [Question that needs resolution before proceeding]
+2. [...]
+
+## Approval Sign-off
+
+- [ ] Product Owner approval (user-centric design validated)
+- [ ] Technical Lead approval (architecture and performance plan sound)
+- [ ] Constitution compliance verified
+- [ ] Resource allocation confirmed
+
+---
+
+*This plan follows the Galactic Tycoons Manager Constitution v1.0.0*

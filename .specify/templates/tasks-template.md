@@ -1,250 +1,269 @@
----
-description: "Task list template for feature implementation"
----
-
-# Tasks: [FEATURE NAME]
-
-**Input**: Design documents from `/specs/[###-feature-name]/`
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
-
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
-
-**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
-
-## Format: `[ID] [P?] [Story] Description`
-- **[P]**: Can run in parallel (different files, no dependencies)
-- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
-- Include exact file paths in descriptions
-
-## Path Conventions
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
-
-<!-- 
-  ============================================================================
-  IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
-  
-  The /speckit.tasks command MUST replace these with actual tasks based on:
-  - User stories from spec.md (with their priorities P1, P2, P3...)
-  - Feature requirements from plan.md
-  - Entities from data-model.md
-  - Endpoints from contracts/
-  
-  Tasks MUST be organized by user story so each story can be:
-  - Implemented independently
-  - Tested independently
-  - Delivered as an MVP increment
-  
-  DO NOT keep these sample tasks in the generated tasks.md file.
-  ============================================================================
--->
-
-## Phase 1: Setup (Shared Infrastructure)
-
-**Purpose**: Project initialization and basic structure
-
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
-
----
-
-## Phase 2: Foundational (Blocking Prerequisites)
-
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
-
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
-
-Examples of foundational tasks (adjust based on your project):
-
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
-
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
-
----
-
-## Phase 3: User Story 1 - [Title] (Priority: P1) 🎯 MVP
-
-**Goal**: [Brief description of what this story delivers]
-
-**Independent Test**: [How to verify this story works on its own]
-
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
-
-**NOTE: Write these tests FIRST, ensure they FAIL before implementation**
-
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
-
-### Implementation for User Story 1
-
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
-
-**Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
-
----
-
-## Phase 4: User Story 2 - [Title] (Priority: P2)
-
-**Goal**: [Brief description of what this story delivers]
-
-**Independent Test**: [How to verify this story works on its own]
-
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
-
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
-
-### Implementation for User Story 2
-
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
-
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
-
----
-
-## Phase 5: User Story 3 - [Title] (Priority: P3)
-
-**Goal**: [Brief description of what this story delivers]
-
-**Independent Test**: [How to verify this story works on its own]
-
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
-
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
-
-### Implementation for User Story 3
-
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
-
-**Checkpoint**: All user stories should now be independently functional
-
----
-
-[Add more user story phases as needed, following the same pattern]
-
----
-
-## Phase N: Polish & Cross-Cutting Concerns
-
-**Purpose**: Improvements that affect multiple user stories
-
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
-
----
-
-## Dependencies & Execution Order
-
-### Phase Dependencies
-
-- **Setup (Phase 1)**: No dependencies - can start immediately
-- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
-- **User Stories (Phase 3+)**: All depend on Foundational phase completion
-  - User stories can then proceed in parallel (if staffed)
-  - Or sequentially in priority order (P1 → P2 → P3)
-- **Polish (Final Phase)**: Depends on all desired user stories being complete
-
-### User Story Dependencies
-
-- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable
-- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - May integrate with US1/US2 but should be independently testable
-
-### Within Each User Story
-
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
-- Story complete before moving to next priority
-
-### Parallel Opportunities
-
-- All Setup tasks marked [P] can run in parallel
-- All Foundational tasks marked [P] can run in parallel (within Phase 2)
-- Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
-- All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
-- Different user stories can be worked on in parallel by different team members
-
----
-
-## Parallel Example: User Story 1
-
-```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
-
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Task List: [Feature/Sprint Name]
+
+**Sprint/Milestone:** [Identifier]  
+**Start Date:** [YYYY-MM-DD]  
+**Target Completion:** [YYYY-MM-DD]  
+**Owner:** [Name/Team]
+
+## Constitution Alignment Summary
+
+This task list implements features aligned with:
+- **Primary Principles:** [e.g., P1 (Speed), P4 (User-Centric)]
+- **Compliance Requirements:** [e.g., P2 (Accuracy) - all calculations unit tested]
+
+## Task Categories
+
+Tasks are categorized by principle-driven focus:
+- **[CORE]** - Essential MVP functionality (P1)
+- **[DATA]** - Data accuracy & validation (P2)
+- **[PERF]** - Performance & real-time features (P3)
+- **[UX]** - User experience & design (P4)
+- **[ARCH]** - Architecture & extensibility (P5)
+- **[TEST]** - Testing & quality assurance
+- **[DEPLOY]** - Deployment & infrastructure
+- **[DOCS]** - Documentation
+
+## Task Format
+
+Each task follows this structure:
+```
+- [ ] [CATEGORY] Task description | Est: [hours] | Priority: [P0-P3] | Owner: [Name]
+  - Acceptance: [Specific completion criteria]
+  - Depends on: [Task IDs if dependencies exist]
 ```
 
----
-
-## Implementation Strategy
-
-### MVP First (User Story 1 Only)
-
-1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
-3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
-5. Deploy/demo if ready
-
-### Incremental Delivery
-
-1. Complete Setup + Foundational → Foundation ready
-2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
-3. Add User Story 2 → Test independently → Deploy/Demo
-4. Add User Story 3 → Test independently → Deploy/Demo
-5. Each story adds value without breaking previous stories
-
-### Parallel Team Strategy
-
-With multiple developers:
-
-1. Team completes Setup + Foundational together
-2. Once Foundational is done:
-   - Developer A: User Story 1
-   - Developer B: User Story 2
-   - Developer C: User Story 3
-3. Stories complete and integrate independently
+**Priority Levels:**
+- **P0:** Blocker - prevents MVP/release
+- **P1:** Critical - core functionality
+- **P2:** Important - enhances value significantly  
+- **P3:** Nice-to-have - can defer if time constrained
 
 ---
 
-## Notes
+## Sprint/Milestone Tasks
 
-- [P] tasks = different files, no dependencies
-- [Story] label maps task to specific user story for traceability
-- Each user story should be independently completable and testable
-- Verify tests fail before implementing
-- Commit after each task or logical group
-- Stop at any checkpoint to validate story independently
-- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+### Phase 1: Foundation & Data Pipeline
 
+**Data Infrastructure (P2 Compliance)**
 
+- [ ] [DATA] Define data models for Exchange prices | Est: 4h | Priority: P0 | Owner: [Name]
+  - Acceptance: Schema supports historical tracking, includes source & timestamp
+  - Depends on: None
+
+- [ ] [DATA] Implement Exchange API integration | Est: 8h | Priority: P0 | Owner: [Name]
+  - Acceptance: Successfully fetches current prices, handles errors gracefully
+  - Depends on: T1
+
+- [ ] [DATA] Create database schema for price history | Est: 4h | Priority: P0 | Owner: [Name]
+  - Acceptance: Migrations run cleanly, indexes optimized for time-series queries
+  - Depends on: T1
+
+- [ ] [ARCH] Set up data ingestion pipeline | Est: 6h | Priority: P0 | Owner: [Name]
+  - Acceptance: Polling mechanism updates prices every 2 seconds, stores to DB
+  - Depends on: T2, T3
+
+**Backend API (P3 & P5 Compliance)**
+
+- [ ] [ARCH] Initialize API project with versioning (/api/v1/) | Est: 3h | Priority: P0 | Owner: [Name]
+  - Acceptance: Project structure supports microservices pattern, v2 can coexist
+  - Depends on: None
+
+- [ ] [CORE] Implement GET /api/v1/prices endpoint | Est: 4h | Priority: P0 | Owner: [Name]
+  - Acceptance: Returns current prices with metadata (timestamp, source)
+  - Depends on: T4, T5
+
+- [ ] [PERF] Add caching layer (Redis) for price queries | Est: 6h | Priority: P1 | Owner: [Name]
+  - Acceptance: 95% cache hit rate for current prices, <10ms response time
+  - Depends on: T6
+
+- [ ] [CORE] Implement GET /api/v1/history endpoint | Est: 5h | Priority: P1 | Owner: [Name]
+  - Acceptance: Returns price history with pagination, max 1000 records per page
+  - Depends on: T6
+
+### Phase 2: Core Frontend & MVP Features
+
+**UI Foundation (P4 Compliance)**
+
+- [ ] [UX] Set up React app with responsive framework | Est: 4h | Priority: P0 | Owner: [Name]
+  - Acceptance: Mobile-first layout, works 360px+, Tailwind/MUI configured
+  - Depends on: None
+
+- [ ] [UX] Create navigation structure | Est: 3h | Priority: P0 | Owner: [Name]
+  - Acceptance: Main sections accessible in ≤2 clicks, mobile hamburger menu
+  - Depends on: T9
+
+- [ ] [UX] Design and implement dashboard layout | Est: 6h | Priority: P0 | Owner: [Name]
+  - Acceptance: Responsive grid, prioritizes key metrics above fold
+  - Depends on: T10
+
+**Real-Time Price Display (P2, P3 Compliance)**
+
+- [ ] [CORE] Build price table component | Est: 5h | Priority: P0 | Owner: [Name]
+  - Acceptance: Displays material name, current price, 24h change, data timestamp
+  - Depends on: T11
+
+- [ ] [PERF] Implement WebSocket connection for live updates | Est: 8h | Priority: P1 | Owner: [Name]
+  - Acceptance: Prices update in UI <2s after backend receives new data
+  - Depends on: T12
+
+- [ ] [DATA] Add visual indicator for stale data (>5min) | Est: 2h | Priority: P1 | Owner: [Name]
+  - Acceptance: Grayed out or warning icon appears when data timestamp >5min old
+  - Depends on: T12
+
+- [ ] [UX] Add sort/filter controls to price table | Est: 4h | Priority: P1 | Owner: [Name]
+  - Acceptance: Sort by name/price/change, filter by category, <100ms response
+  - Depends on: T12
+
+**Profit Calculator (P2, P4 Compliance)**
+
+- [ ] [CORE] Implement profit calculation engine | Est: 6h | Priority: P0 | Owner: [Name]
+  - Acceptance: Formula: (output_price * output_qty - sum(input_prices * input_qty)) / time
+  - Depends on: T6
+
+- [ ] [DATA] Create unit tests for all profit calculations | Est: 5h | Priority: P0 | Owner: [Name]
+  - Acceptance: 100% coverage of calculation logic, ≥10 test cases with known-good data
+  - Depends on: T16
+
+- [ ] [UX] Build recipe profitability table UI | Est: 6h | Priority: P0 | Owner: [Name]
+  - Acceptance: Shows recipe, profit/hour, input costs, output value, sortable
+  - Depends on: T16, T17
+
+- [ ] [UX] Add "Why?" tooltip explaining calculation | Est: 3h | Priority: P2 | Owner: [Name]
+  - Acceptance: Breaks down formula with actual values used
+  - Depends on: T18
+
+### Phase 3: Quality Assurance & Optimization
+
+**Testing (P2 Compliance)**
+
+- [ ] [TEST] Write integration tests for API endpoints | Est: 6h | Priority: P1 | Owner: [Name]
+  - Acceptance: Tests cover happy path + error cases for all endpoints, >80% coverage
+  - Depends on: T6, T8
+
+- [ ] [TEST] Conduct data accuracy validation | Est: 4h | Priority: P0 | Owner: [Name]
+  - Acceptance: Manual verification of calculations against game screenshots, no discrepancies
+  - Depends on: T18
+
+- [ ] [TEST] Performance testing for target load | Est: 5h | Priority: P1 | Owner: [Name]
+  - Acceptance: 100 concurrent users, p95 latency <300ms, no errors
+  - Depends on: T13
+
+- [ ] [TEST] Usability testing with 3 target users | Est: 4h | Priority: P1 | Owner: [Name]
+  - Acceptance: Users complete "find most profitable recipe" task in <60s, collect feedback
+  - Depends on: T18
+
+**Performance Optimization (P3 Compliance)**
+
+- [ ] [PERF] Optimize database queries (add indexes) | Est: 3h | Priority: P1 | Owner: [Name]
+  - Acceptance: Price history query <100ms for 7 days of data
+  - Depends on: T22
+
+- [ ] [PERF] Implement frontend code splitting | Est: 4h | Priority: P2 | Owner: [Name]
+  - Acceptance: Initial bundle <200KB, lazy load secondary features
+  - Depends on: T11
+
+- [ ] [PERF] Add service worker for offline capability | Est: 6h | Priority: P3 | Owner: [Name]
+  - Acceptance: Last-loaded data viewable offline, clear "offline mode" indicator
+  - Depends on: T25
+
+### Phase 4: Deployment & Documentation
+
+**Infrastructure (P5 Compliance)**
+
+- [ ] [DEPLOY] Set up CI/CD pipeline | Est: 6h | Priority: P0 | Owner: [Name]
+  - Acceptance: Automated tests run on PR, deploy to staging on merge to main
+  - Depends on: T20
+
+- [ ] [DEPLOY] Configure production hosting | Est: 5h | Priority: P0 | Owner: [Name]
+  - Acceptance: Load balancer, auto-scaling, SSL configured, health checks pass
+  - Depends on: None
+
+- [ ] [DEPLOY] Set up monitoring & alerting | Est: 4h | Priority: P1 | Owner: [Name]
+  - Acceptance: Tracks API latency, error rate, active users; alerts on degradation
+  - Depends on: T28
+
+- [ ] [DEPLOY] Create rollback procedure document | Est: 2h | Priority: P1 | Owner: [Name]
+  - Acceptance: Step-by-step instructions for reverting deployment, tested in staging
+  - Depends on: T27
+
+**Documentation (P4 Compliance)**
+
+- [ ] [DOCS] Write user guide with screenshots | Est: 4h | Priority: P1 | Owner: [Name]
+  - Acceptance: Covers main use cases, decision questions answered, <5min read
+  - Depends on: T18
+
+- [ ] [DOCS] Create API documentation | Est: 3h | Priority: P1 | Owner: [Name]
+  - Acceptance: All endpoints documented with examples, OpenAPI spec available
+  - Depends on: T6, T8
+
+- [ ] [DOCS] Write deployment runbook | Est: 3h | Priority: P1 | Owner: [Name]
+  - Acceptance: Covers normal deploy, hotfix, rollback, common issues
+  - Depends on: T30
+
+- [ ] [DOCS] Add in-app contextual help | Est: 4h | Priority: P2 | Owner: [Name]
+  - Acceptance: "?" icons on key features, tooltips explain terms (e.g., "net profit/hour")
+  - Depends on: T31
+
+### Phase 5: Post-MVP Enhancements
+
+**Extended Features (Iterative - P1 Compliance)**
+
+- [ ] [CORE] Historical price charts (7/30/90 day views) | Est: 8h | Priority: P2 | Owner: [Name]
+  - Acceptance: Interactive line chart, zoom/pan, compare multiple materials
+  - Depends on: T8
+
+- [ ] [CORE] Base efficiency analyzer | Est: 10h | Priority: P2 | Owner: [Name]
+  - Acceptance: Shows worker utilization, consumable burn rate, recommendations
+  - Depends on: T16
+
+- [ ] [UX] Export data to CSV | Est: 3h | Priority: P3 | Owner: [Name]
+  - Acceptance: All tables exportable, includes metadata header
+  - Depends on: T12
+
+- [ ] [CORE] Trade route optimizer | Est: 12h | Priority: P3 | Owner: [Name]
+  - Acceptance: Suggests profitable haul routes based on base locations & prices
+  - Depends on: T35
+
+---
+
+## Progress Tracking
+
+**Overall Progress:** [X / Total] tasks completed ([Y%])
+
+### By Category
+- [CORE]: [X / Total] ([Y%])
+- [DATA]: [X / Total] ([Y%])
+- [PERF]: [X / Total] ([Y%])
+- [UX]: [X / Total] ([Y%])
+- [ARCH]: [X / Total] ([Y%])
+- [TEST]: [X / Total] ([Y%])
+- [DEPLOY]: [X / Total] ([Y%])
+- [DOCS]: [X / Total] ([Y%])
+
+### By Priority
+- P0 (Blockers): [X / Total] ([Y%])
+- P1 (Critical): [X / Total] ([Y%])
+- P2 (Important): [X / Total] ([Y%])
+- P3 (Nice-to-have): [X / Total] ([Y%])
+
+## Blockers & Risks
+
+| Date | Issue | Impact | Owner | Resolution |
+|------|-------|--------|-------|------------|
+| [YYYY-MM-DD] | [Description] | [Tasks blocked] | [Name] | [Plan or "Resolved"] |
+
+## Retrospective Notes
+
+**What Went Well:**
+- [Point 1]
+
+**What Needs Improvement:**
+- [Point 1]
+
+**Action Items:**
+- [Improvement to implement in next sprint]
+
+---
+
+*This task list follows the Galactic Tycoons Manager Constitution v1.0.0*  
+*Task categorization ensures balanced coverage of all constitutional principles*

@@ -1,0 +1,12 @@
+# Tasks Directory
+
+This directory will contain implementation task lists created using the tasks-template.md.
+
+Task lists are created after specifications are complete and teams are ready to implement to:
+- Break work into atomic, actionable tasks (2-8 hours each)
+- Define dependencies and priorities
+- Provide acceptance criteria
+- Track progress and estimate completion
+
+Task lists guide day-to-day development work.
+

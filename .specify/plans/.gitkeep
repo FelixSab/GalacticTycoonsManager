@@ -1,0 +1,12 @@
+# Plans Directory
+
+This directory will contain strategic feature plans created using the plan-template.md.
+
+Plans are created at the start of any significant feature or initiative to:
+- Define user problems and success metrics
+- Determine MVP vs. post-MVP scope
+- Outline technical approach
+- Identify dependencies and risks
+
+Plans feed into specifications (specs/) which feed into task lists (tasks/).
+

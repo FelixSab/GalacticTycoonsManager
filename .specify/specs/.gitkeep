@@ -1,0 +1,13 @@
+# Specifications Directory
+
+This directory will contain detailed feature specifications created using the spec-template.md.
+
+Specifications are created after plans are approved and before implementation begins to:
+- Define exact functional and non-functional requirements
+- Detail UI/UX design with mockups
+- Specify API contracts and data models
+- Outline business logic and algorithms
+- Define testing strategy
+
+Specifications feed into task lists (tasks/) for implementation.
+
